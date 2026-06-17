@@ -128,9 +128,3 @@ Important fields in `configs/config.yaml`:
 - `paths.checkpoint_dir`: training checkpoint output directory, default `outputs/checkpoints`
 - `paths.prediction_dir`: prediction output directory, default `outputs/predictions`
 - `testing.ensemble`: whether to average predictions from all five fold models
-
-## Notes
-
-- CUDA is used automatically when available and `project.device` is set to `auto`.
-- Runtime outputs under `outputs/` are ignored by Git.
-- Pretrained models under `model/` and FASTA files under `data/` are kept as part of this release.
