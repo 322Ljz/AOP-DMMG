@@ -1,0 +1,42 @@
+project:
+  name: AOP-DMMG
+  seed: 42
+  device: auto
+
+paths:
+  train_fasta: data/Total-train.fasta
+  test1_fasta: data/Total-test.fasta
+  test2_fasta: data/Total-test-2023.fasta
+  output_dir: outputs
+  checkpoint_dir: outputs/checkpoints
+  prediction_dir: outputs/predictions
+  pretrained_model_dir: model
+
+data:
+  max_len: 50
+  num_folds: 5
+  batch_size: 64
+  num_workers: 0
+
+model:
+  embedding_dim: 256
+  hidden_dim: 256
+  dropout: 0.3
+  num_classes: 2
+  num_layers: 2
+  num_heads: 4
+  use_sequence_branch: true
+  use_structure_branch: true
+  use_dmmg_fusion: true
+
+training:
+  epochs: 200
+  lr: 0.001
+  weight_decay: 0.0001
+  patience: 20
+  threshold: 0.5
+  save_best_only: true
+
+testing:
+  ensemble: true
+  threshold: 0.5
